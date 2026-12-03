@@ -784,130 +784,36 @@ class Dropdown:
         self.visible = False
 
 
-class SettingsDialog(tk.Toplevel):
-    """設定視窗：Steam 遊戲庫路徑（自動偵測 + 多個自訂路徑）、EA App 偵測開關。"""
+class PathList:
+    """設定視窗裡的「自訂路徑」清單：標題列（+ 新增路徑）、每列輸入框 + 瀏覽 + −、即時驗證。"""
 
-    def __init__(self, app):
-        super().__init__(app.root, bg=C["bg"])
-        self.app = app
-        self.title("設定")
-        self.transient(app.root)
-        self.resizable(False, False)  # 高度依內容自動調整（見 _fit）
-        self.w = 720
-        rx, ry = app.root.winfo_rootx(), app.root.winfo_rooty()
-        self.pos = (rx + (app.root.winfo_width() - self.w) // 2, ry + 60)
-        self.geometry(f"{self.w}x600+{self.pos[0]}+{self.pos[1]}")
-
-        head = tk.Frame(self, bg=C["nav"])
-        head.pack(fill="x")
-        tk.Label(head, text="設定", bg=C["nav"], fg=C["nav_fg"], font=(SANS, 14, "bold")).pack(
-            side="left", padx=24, pady=14)
-
-        foot = tk.Frame(self, bg=C["bg"])
-        foot.pack(side="bottom", fill="x", padx=24, pady=16)
-        flat_button(foot, "儲存並重新掃描", self.save, C["orange"], "white", C["orange_hover"]).pack(side="right")
-        flat_button(foot, "取消", self.destroy, C["card"], C["ink"], C["card_alt"]).pack(side="right", padx=(0, 10))
-        tk.Frame(self, bg=C["line"], height=1).pack(side="bottom", fill="x")
-
-        body = tk.Frame(self, bg=C["bg"])
-        body.pack(fill="both", expand=True, padx=24, pady=(20, 8))
-        tk.Label(body, text="Steam 遊戲庫", bg=C["bg"], fg=C["ink"], font=F["section"]).pack(anchor="w")
-        tk.Label(body, text="可以填 Steam 安裝目錄，或任何含有 steamapps 的遊戲庫資料夾。"
-                                      "封面圖片只存在 Steam 安裝目錄裡，只加入遊戲庫時會列出遊戲但沒有圖片。",
-                 bg=C["bg"], fg=C["ink2"], font=F["small"], wraplength=660, justify="left").pack(anchor="w", pady=(4, 12))
-
-        # 自動偵測
-        auto = tk.Frame(body, bg=C["card"], highlightthickness=1, highlightbackground=C["line"])
-        auto.pack(fill="x")
-        auto_in = tk.Frame(auto, bg=C["card"])
-        auto_in.pack(fill="x", padx=16, pady=12)
-        self.auto_toggle = Toggle(auto_in, self._on_auto)
-        self.auto_toggle.pack(side="right")
-        tk.Label(auto_in, text="自動偵測 Steam 安裝位置", bg=C["card"], fg=C["ink"],
-                 font=F["btn"]).pack(anchor="w")
-        root = steam.steam_root()
-        self.auto_info = tk.Label(auto_in, bg=C["card"], fg=C["ink3"], font=F["small"], anchor="w", justify="left",
-                                  text=(f"{root}　·　{steam.inspect(root)[1]}" if root else "這台電腦上找不到 Steam"))
-        self.auto_info.pack(anchor="w", pady=(2, 0))
-        self.auto_toggle.set(app.cfg.steam_autodetect())
-
-        # 自訂路徑
-        bar = tk.Frame(body, bg=C["bg"])
+    def __init__(self, dialog, parent, paths, inspect, normalize, browse_title, browse_start):
+        self.dialog = dialog
+        self.inspect, self.normalize = inspect, normalize
+        self.browse_title, self.browse_start = browse_title, browse_start
+        bar = tk.Frame(parent, bg=C["bg"])
         bar.pack(fill="x", pady=(18, 8))
         tk.Label(bar, text="自訂路徑", bg=C["bg"], fg=C["ink"], font=F["btn"]).pack(side="left")
         flat_button(bar, "+  新增路徑", self.add_row, C["yellow"], C["ink"], C["yellow_hover"],
                     font=(SANS, 9, "bold"), padx=12, pady=4).pack(side="right")
-
-        # EA App（固定在底部，自訂路徑清單佔剩下的高度）
-        ea_sec = tk.Frame(body, bg=C["bg"])
-        ea_sec.pack(side="bottom", fill="x", pady=(18, 0))
-        tk.Label(ea_sec, text="EA App", bg=C["bg"], fg=C["ink"], font=F["section"]).pack(anchor="w")
-        tk.Label(ea_sec, text="讀取 EA App 的已安裝清單與封面快取（只讀）。封面只有在 EA App 裡開過遊戲頁面才會有。",
-                 bg=C["bg"], fg=C["ink2"], font=F["small"], wraplength=660, justify="left").pack(anchor="w", pady=(4, 12))
-        ea_card = tk.Frame(ea_sec, bg=C["card"], highlightthickness=1, highlightbackground=C["line"])
-        ea_card.pack(fill="x")
-        ea_in = tk.Frame(ea_card, bg=C["card"])
-        ea_in.pack(fill="x", padx=16, pady=12)
-        self.ea_toggle = Toggle(ea_in, self._on_ea)
-        self.ea_toggle.pack(side="right")
-        tk.Label(ea_in, text="自動偵測 EA App 遊戲", bg=C["card"], fg=C["ink"], font=F["btn"]).pack(anchor="w")
-        self.ea_info = tk.Label(ea_in, text=ea.summary(), bg=C["card"], fg=C["ink3"], font=F["small"],
-                                anchor="w", justify="left")
-        self.ea_info.pack(anchor="w", pady=(2, 0))
-        self.ea_toggle.set(app.cfg.ea_autodetect())
-        self._on_ea(app.cfg.ea_autodetect())
-
-        self.list_area = ScrollArea(body)
-        self.list_area.body.pack_configure(padx=0)
-        self.list_area.pack(fill="x")  # 不撐滿：沒有路徑時只佔一行說明
-        self.list_area.canvas.bind("<Configure>", self._list_resize)  # 取代置中邏輯，填滿寬度
-        self.empty = tk.Label(self.list_area.body, text="尚未加入自訂路徑。按「+ 新增路徑」加入。",
+        self.box = tk.Frame(parent, bg=C["bg"])
+        self.box.pack(fill="x")
+        self.empty = tk.Label(self.box, text="尚未加入自訂路徑。按「+ 新增路徑」加入。",
                               bg=C["bg"], fg=C["ink3"], font=F["small"])
         self.rows = []
-        for p in app.cfg.steam_paths():
+        for p in paths:
             self.add_row(p, focus=False)
         self._refresh_empty()
-
-        self.bind("<MouseWheel>", lambda e: (self.list_area.wheel(e), "break")[1])  # 不要捲到後面的主頁
-        self.bind("<Escape>", lambda e: self.destroy())
-        self.grab_set()
-        self.focus_set()
-
-    def _list_resize(self, e):
-        self.list_area.canvas.itemconfigure(self.list_area.win, width=e.width)
-
-    def _on_auto(self, value):
-        self.auto_info.config(fg=C["ink3"] if value else C["off"])
-
-    def _on_ea(self, value):
-        self.ea_info.config(fg=C["ink3"] if value else C["off"])
-
-    LIST_MAX_H = 300  # 自訂路徑清單最多顯示的高度，超過才捲動
 
     def _refresh_empty(self):
         if self.rows:
             self.empty.pack_forget()
         else:
             self.empty.pack(anchor="w", pady=6)
-        self._fit()
-
-    def _fit(self):
-        """清單高度 = 內容高度（上限 LIST_MAX_H），視窗高度跟著內容縮放。"""
-        self.update_idletasks()
-        la = self.list_area
-        content = la.inner.winfo_reqheight()
-        la.canvas.configure(height=min(content, self.LIST_MAX_H))
-        if content > self.LIST_MAX_H:
-            if not la.vsb.winfo_ismapped():
-                la.vsb.pack(side="right", fill="y", before=la.canvas)
-        else:
-            la.vsb.pack_forget()
-            la.canvas.yview_moveto(0)
-        self.update_idletasks()
-        self.geometry(f"{self.w}x{self.winfo_reqheight()}+{self.pos[0]}+{self.pos[1]}")
+        self.dialog.fit()
 
     def add_row(self, path="", focus=True):
-        row = tk.Frame(self.list_area.body, bg=C["card"], highlightthickness=1, highlightbackground=C["line"])
+        row = tk.Frame(self.box, bg=C["card"], highlightthickness=1, highlightbackground=C["line"])
         row.pack(fill="x", pady=(0, 8))
         inner = tk.Frame(row, bg=C["card"])
         inner.pack(fill="x", padx=12, pady=10)
@@ -933,8 +839,7 @@ class SettingsDialog(tk.Toplevel):
         self._refresh_empty()
         if focus:
             entry.focus_set()
-            self.list_area.canvas.update_idletasks()
-            self.list_area.canvas.yview_moveto(1.0)
+            self.dialog.scroll_into_view(row)
 
     def remove_row(self, frame):
         self.rows = [r for r in self.rows if r["frame"] is not frame]
@@ -943,31 +848,149 @@ class SettingsDialog(tk.Toplevel):
 
     def _browse(self, var):
         from tkinter import filedialog
-        start = steam.normalize(var.get()) if var.get().strip() else (steam.steam_root() or "C:\\")
-        path = filedialog.askdirectory(parent=self, title="選擇 Steam 安裝目錄或遊戲庫資料夾",
+        start = self.normalize(var.get()) if var.get().strip() else (self.browse_start() or "C:\\")
+        path = filedialog.askdirectory(parent=self.dialog, title=self.browse_title,
                                        initialdir=start if os.path.isdir(start) else "C:\\", mustexist=True)
         if path:
             var.set(os.path.normpath(path))
 
     def _schedule_check(self, item):
         if item["job"]:
-            self.after_cancel(item["job"])
-        item["job"] = self.after(300, lambda: self._check(item))
+            self.dialog.after_cancel(item["job"])
+        item["job"] = self.dialog.after(300, lambda: self._check(item))
 
     def _check(self, item):
         item["job"] = None
-        ok, msg = steam.inspect(item["var"].get())
+        ok, msg = self.inspect(item["var"].get())
         item["status"].config(text=("✓  " if ok else "✗  ") + msg, fg=C["green"] if ok else C["orange"])
         item["ok"] = ok
 
-    def save(self):
-        paths = []
+    def paths(self):
+        out = []
         for r in self.rows:
             p = r["var"].get().strip()
-            if p and steam.normalize(p).lower() not in (steam.normalize(x).lower() for x in paths):
-                paths.append(steam.normalize(p))
-        self.app.cfg.set_steam(paths, self.auto_toggle.state)
-        self.app.cfg.set_ea(self.app.cfg.ea_paths(), self.ea_toggle.state)
+            if p and self.normalize(p).lower() not in (x.lower() for x in out):
+                out.append(self.normalize(p))
+        return out
+
+
+class SettingsDialog(tk.Toplevel):
+    """設定視窗：Steam 與 EA App 各有「自動偵測」開關與自訂路徑清單。
+    標題列與頁尾固定，中間整頁捲動（內容超過可視高度時右側出現捲軸）。"""
+
+    W = 720
+    MAX_H = 760  # 視窗最高高度；內容更長時中間捲動
+
+    def __init__(self, app):
+        super().__init__(app.root, bg=C["bg"])
+        self.app = app
+        self.title("設定")
+        self.transient(app.root)
+        self.resizable(False, False)  # 高度依內容自動調整（見 fit）
+        rx, ry = app.root.winfo_rootx(), app.root.winfo_rooty()
+        self.pos = (rx + (app.root.winfo_width() - self.W) // 2, ry + 60)
+        self.max_h = min(self.MAX_H, self.winfo_screenheight() - self.pos[1] - 60)
+        self.geometry(f"{self.W}x600+{self.pos[0]}+{self.pos[1]}")
+        self.ready = False
+
+        head = tk.Frame(self, bg=C["nav"])
+        head.pack(fill="x")
+        tk.Label(head, text="設定", bg=C["nav"], fg=C["nav_fg"], font=(SANS, 14, "bold")).pack(
+            side="left", padx=24, pady=14)
+        self.head = head
+
+        foot = tk.Frame(self, bg=C["bg"])
+        foot.pack(side="bottom", fill="x", padx=24, pady=16)
+        flat_button(foot, "儲存並重新掃描", self.save, C["orange"], "white", C["orange_hover"]).pack(side="right")
+        flat_button(foot, "取消", self.destroy, C["card"], C["ink"], C["card_alt"]).pack(side="right", padx=(0, 10))
+        line = tk.Frame(self, bg=C["line"], height=1)
+        line.pack(side="bottom", fill="x")
+        self.foot_h = (foot, line)
+
+        # 中間可捲動的頁面
+        self.page = ScrollArea(self)
+        self.page.pack(fill="both", expand=True)
+        self.page.canvas.bind("<Configure>", self._page_resize)  # 取代置中邏輯，填滿寬度
+        self.page.body.pack_configure(padx=24, pady=(20, 16))
+        body = self.page.body
+
+        # Steam
+        root = steam.steam_root()
+        self.auto_toggle, self.auto_info = self._section(
+            body, "Steam 遊戲庫",
+            "可以填 Steam 安裝目錄，或任何含有 steamapps 的遊戲庫資料夾。"
+            "封面圖片只存在 Steam 安裝目錄裡，只加入遊戲庫時會列出遊戲但沒有圖片。",
+            "自動偵測 Steam 安裝位置",
+            f"{root}　·　{steam.inspect(root)[1]}" if root else "這台電腦上找不到 Steam",
+            app.cfg.steam_autodetect(), top=0)
+        self.steam_list = PathList(self, body, app.cfg.steam_paths(), steam.inspect, steam.normalize,
+                                   "選擇 Steam 安裝目錄或遊戲庫資料夾", steam.steam_root)
+        # EA App
+        self.ea_toggle, self.ea_info = self._section(
+            body, "EA App",
+            "讀取 EA App 的已安裝清單與封面快取（只讀），封面只有在 EA App 裡開過遊戲頁面才會有。\n"
+            "沒被自動偵測到的遊戲，可以加入遊戲資料夾或上層的遊戲庫資料夾（例如 EA Games）。",
+            "自動偵測 EA App 遊戲", ea.summary(), app.cfg.ea_autodetect(), top=30)
+        self.ea_list = PathList(self, body, app.cfg.ea_paths(), ea.inspect, ea.normalize,
+                                "選擇 EA 遊戲資料夾或遊戲庫資料夾", lambda: None)
+
+        self.bind("<MouseWheel>", lambda e: (self.page.wheel(e), "break")[1])  # 不要捲到後面的主頁
+        self.bind("<Escape>", lambda e: self.destroy())
+        self.ready = True
+        self.fit()
+        self.grab_set()
+        self.focus_set()
+
+    def _section(self, body, title, desc, auto_label, auto_text, auto_on, top):
+        tk.Label(body, text=title, bg=C["bg"], fg=C["ink"], font=F["section"]).pack(anchor="w", pady=(top, 0))
+        tk.Label(body, text=desc, bg=C["bg"], fg=C["ink2"], font=F["small"], wraplength=640,
+                 justify="left").pack(anchor="w", pady=(4, 12))
+        card = tk.Frame(body, bg=C["card"], highlightthickness=1, highlightbackground=C["line"])
+        card.pack(fill="x")
+        inner = tk.Frame(card, bg=C["card"])
+        inner.pack(fill="x", padx=16, pady=12)
+        info = tk.Label(inner, text=auto_text, bg=C["card"], fg=C["ink3"], font=F["small"],
+                        anchor="w", justify="left")
+        toggle = Toggle(inner, lambda v: info.config(fg=C["ink3"] if v else C["off"]))
+        toggle.pack(side="right")
+        tk.Label(inner, text=auto_label, bg=C["card"], fg=C["ink"], font=F["btn"]).pack(anchor="w")
+        info.pack(anchor="w", pady=(2, 0))
+        toggle.set(auto_on)
+        info.config(fg=C["ink3"] if auto_on else C["off"])
+        return toggle, info
+
+    def _page_resize(self, e):
+        self.page.canvas.itemconfigure(self.page.win, width=e.width)
+
+    def fit(self):
+        """視窗高度 = 標題列 + 內容 + 頁尾，最高 max_h；內容放不下時顯示右側捲軸並捲動。"""
+        if not self.ready:
+            return
+        self.update_idletasks()
+        chrome = self.head.winfo_reqheight() + sum(w.winfo_reqheight() for w in self.foot_h) + 32
+        content = self.page.inner.winfo_reqheight()
+        visible = min(content, self.max_h - chrome)
+        self.page.canvas.configure(height=visible)
+        if content > visible:
+            if not self.page.vsb.winfo_ismapped():
+                self.page.vsb.pack(side="right", fill="y", before=self.page.canvas)
+        else:
+            self.page.vsb.pack_forget()
+            self.page.canvas.yview_moveto(0)
+        self.geometry(f"{self.W}x{chrome + visible}+{self.pos[0]}+{self.pos[1]}")
+
+    def scroll_into_view(self, widget):
+        """新增一列後，捲到看得到那一列。"""
+        self.update_idletasks()
+        total = max(1, self.page.inner.winfo_reqheight())
+        y = widget.winfo_rooty() - self.page.inner.winfo_rooty() + widget.winfo_reqheight()
+        view = self.page.canvas.winfo_height()
+        if y > view:
+            self.page.canvas.yview_moveto(max(0.0, (y - view + 16) / total))
+
+    def save(self):
+        self.app.cfg.set_steam(self.steam_list.paths(), self.auto_toggle.state)
+        self.app.cfg.set_ea(self.ea_list.paths(), self.ea_toggle.state)
         self.destroy()
         self.app.rescan()
 

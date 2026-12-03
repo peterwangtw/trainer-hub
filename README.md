@@ -43,6 +43,7 @@
 
 預設會讀取 EA App 的已安裝清單（`%ProgramData%\EA Desktop\InstallData` 與 EA 安裝程式寫入的登錄檔，只讀），
 封面取自 EA App 的本機快取（在 EA App 裡開過遊戲頁面才會有）。可在 **⚙ → 設定** 關閉。
+沒被偵測到的遊戲，可在設定的 EA App「+ 新增路徑」加入遊戲資料夾（含 `__Installer\installerdata.xml`）或上層的遊戲庫資料夾。
 
 出問題時執行 `launcher.bat debug` 可看到錯誤訊息，或查看 `launcher_error.log`。
 
