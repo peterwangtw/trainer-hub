@@ -72,9 +72,50 @@ def _player(p):
         return None
 
 
+# ---- 武器類別判斷 -----------------------------------------------------------
+# 武器有很多子類別（例如可攜式機槍 0xBFB970 是 TurretGun 的子類別，不是 Weapon 本身），
+# 子類別的 vtable 大部分槽位與父類別相同：比對槽位重疊數來判斷，每個 vtable 只算一次。
+WEAPON_SLOTS = 176       # Weapon vtable 槽數
+TURRET_SLOTS = 204       # TurretGun vtable 槽數
+WEAPON_MATCH = 130       # 與 Weapon vtable 相同的槽數 ≥ 此值 → 是武器（實測子類別 143–169）
+TURRET_MATCH = 180       # 與 TurretGun vtable 相同的槽數 ≥ 此值 → 是機槍家族（有彈箱欄位）
+_vt_kind_cache = {}      # (pid, vtable) → (是武器, 是機槍家族)
+
+
+def _vt_slots(p, vt, n):
+    raw = p.read_at(vt, n * 4)
+    return struct.unpack(f"<{n}I", raw)
+
+
+def _vt_kind(p, vt):
+    key = (p.pid, vt)
+    if key not in _vt_kind_cache:
+        weapon = turret = False
+        if vt in (WEAPON_VT, TURRET_VT):
+            weapon, turret = True, vt == TURRET_VT
+        elif 0xBB4000 <= vt < 0xCE8000:  # vtable 都在 .rdata
+            try:
+                mine = _vt_slots(p, vt, WEAPON_SLOTS)
+                weapon = sum(a == b for a, b in zip(mine, _vt_slots(p, WEAPON_VT, WEAPON_SLOTS))) >= WEAPON_MATCH
+                if weapon:
+                    mine = _vt_slots(p, vt, TURRET_SLOTS)
+                    turret = sum(a == b for a, b in zip(mine, _vt_slots(p, TURRET_VT, TURRET_SLOTS))) >= TURRET_MATCH
+            except OSError:
+                return False, False  # 讀不到就不快取，下次再試
+        _vt_kind_cache[key] = (weapon, turret)
+    return _vt_kind_cache[key]
+
+
 def _is_player_weapon(p, w, pl):
     try:
-        return _u32(p.read_at(w, 4)) == WEAPON_VT and _u32(p.read_at(w + W_OWNER, 4)) == pl
+        return _vt_kind(p, _u32(p.read_at(w, 4)))[0] and _u32(p.read_at(w + W_OWNER, 4)) == pl
+    except OSError:
+        return False
+
+
+def _is_player_turret(p, w, pl):
+    try:
+        return _vt_kind(p, _u32(p.read_at(w, 4)))[1] and _u32(p.read_at(w + W_OWNER, 4)) == pl
     except OSError:
         return False
 
@@ -157,16 +198,13 @@ def _allies(p, pl):
 
 
 def _player_turrets(p, pl):
-    """玩家正在用（或最後用過）的架設機槍：擁有者 == 玩家。每次重新確認。"""
+    """玩家的機槍家族武器（擁有者 == 玩家），每次重新確認：
+    架設在地上的機槍在實體清單裡；可攜式機槍拿在手上時在玩家的武器欄位裡。"""
+    cands = [a for a, vt in _entities(p) if vt == TURRET_VT] + _weapons(p, pl)
     out = []
-    for a, vt in _entities(p):
-        if vt != TURRET_VT:
-            continue
-        try:
-            if _u32(p.read_at(a, 4)) == TURRET_VT and _u32(p.read_at(a + W_OWNER, 4)) == pl:
-                out.append(a)
-        except OSError:
-            continue
+    for a in dict.fromkeys(cands):  # 去重、保持順序
+        if _is_player_turret(p, a, pl):
+            out.append(a)
     return out
 
 
