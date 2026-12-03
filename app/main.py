@@ -117,6 +117,7 @@ class Session:
         self.enabled = {f.id: cfg.enabled(f"{game.id}.{f.id}") for f in game.features}
         self.values = {s.id: self._clamp(s, cfg.value(f"{game.id}.{s.id}", s.default)) for s in game.settings}
         self.setting_error = {}  # setting id → True 表示指令比對失敗，無法套用
+        self.applied = set()  # 上一個 tick 有套用的功能；關閉時對有 release 的功能呼叫一次
         self.state = "absent"  # absent | ok | mismatch | denied
         self.error = ""
         self.info = {}
@@ -130,6 +131,12 @@ class Session:
         if self.proc:
             self.proc.close()
         self.proc = None
+        self.applied = set()
+
+    def _release(self, fids):
+        for f in self.game.features:
+            if f.id in fids and f.release:
+                f.release(self.proc)
 
     def detect(self):
         if self.proc and not self.proc.alive():
@@ -171,10 +178,12 @@ class Session:
             return
         try:
             self._sync_settings(self.master)
-            if self.master:
-                for f in self.game.features:
-                    if self.enabled[f.id]:
-                        f.apply(self.proc)
+            want = {f.id for f in self.game.features if self.master and self.enabled[f.id]}
+            self._release(self.applied - want)
+            self.applied = want
+            for f in self.game.features:
+                if f.id in want:
+                    f.apply(self.proc)
         except OSError:
             self._drop()
             self.state = "absent"
@@ -184,6 +193,8 @@ class Session:
         if self.proc and self.state == "ok":
             try:
                 self._sync_settings(False)
+                self._release(self.applied)
+                self.applied = set()
             except OSError:
                 pass
 

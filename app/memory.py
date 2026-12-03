@@ -87,6 +87,17 @@ class Process:
             raise OSError(ctypes.get_last_error(), "ReadProcessMemory 失敗")
         return buf.raw
 
+    # 絕對位址版本：heap 上的物件（解指標後得到的位址）用這組
+    def read_at(self, addr, size):
+        buf = ctypes.create_string_buffer(size)
+        if not k32.ReadProcessMemory(self.handle, ctypes.c_void_p(addr), buf, size, None):
+            raise OSError(ctypes.get_last_error(), "ReadProcessMemory 失敗")
+        return buf.raw
+
+    def write_at(self, addr, data):
+        if not k32.WriteProcessMemory(self.handle, ctypes.c_void_p(addr), data, len(data), None):
+            raise OSError(ctypes.get_last_error(), "WriteProcessMemory 失敗")
+
     def write_code(self, off, data):
         """寫入程式碼區段：暫時改成可寫，寫完恢復原本的保護並清除指令快取。"""
         addr = ctypes.c_void_p(self.base + off)

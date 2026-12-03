@@ -12,6 +12,9 @@ class Feature:
     desc: str
     default_key: Optional[Hotkey]
     apply: Callable  # apply(process) — 開啟時每個 tick 呼叫一次
+    # release(process) — 從開啟變成關閉時呼叫一次（功能關閉、總開關關閉、關閉啟動器），
+    # 用來還原「設一次就持續生效」的旗標；只靠 apply 持續補值的功能不需要
+    release: Optional[Callable] = None
 
 
 @dataclass
