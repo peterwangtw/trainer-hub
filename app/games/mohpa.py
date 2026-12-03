@@ -28,7 +28,12 @@ EDICT_SIZE = 0x24C
 EDICT_ENTITY = 0x1F0
 MAX_GENTITIES = 1024
 ACTOR_VTS = {0xBF57B0, 0xBF5EE0}  # AI 士兵（Actor 及其子類別）的 vtable
-ALLY_RESCAN = 1.0               # 秒；隊友清單快取時間（新加入的隊友最多 1 秒後生效）
+TURRET_VT = 0xBFA5D8              # 架設機槍（TurretGun）的 vtable
+ENTITY_RESCAN = 1.0               # 秒；實體清單快取時間（新出現的隊友 / 機槍最多 1 秒後生效）
+
+# TurretGun 欄位（彈匣沿用 Weapon 的 W_CLIP / W_CLIP_SIZE）
+T_CLIPS = 0xD08          # int；剩餘彈箱數（換彈時扣）
+T_CLIPS_MAX = 0xD0C      # int；彈箱上限（ammoclips 事件同時設這兩個）
 
 # Weapon 欄位（[0] 主射擊模式、[1] 次要模式）
 W_OWNER = 0x518          # Sentient* 持有者
@@ -97,8 +102,43 @@ def god_off(p):
             p.write_at(pl + FLAGS, struct.pack("<I", flags & ~FL_GODMODE))
 
 
+# ---- 實體清單（隊友、架設機槍共用）------------------------------------------------
+_entity_cache = {}  # pid → (時間, [(物件位址, vtable)])
+
+
+def _entities(p):
+    """g_entities 中所有 C++ 物件（只取我們關心的 vtable），快取 ENTITY_RESCAN 秒。"""
+    hit = _entity_cache.get(p.pid)
+    now = time.monotonic()
+    if hit and now - hit[0] < ENTITY_RESCAN:
+        return hit[1]
+    wanted = ACTOR_VTS | {TURRET_VT}
+    base = p.read_int(G_ENTITIES_PTR) & 0xFFFFFFFF
+    found = []
+    if base >= 0x10000:
+        step = 64  # 分段讀，避免整塊讀失敗
+        for start in range(1, MAX_GENTITIES, step):
+            n = min(step, MAX_GENTITIES - start)
+            try:
+                block = p.read_at(base + start * EDICT_SIZE, n * EDICT_SIZE)
+            except OSError:
+                break
+            for i in range(n):
+                a = _u32(block, i * EDICT_SIZE + EDICT_ENTITY)
+                if not 0x10000 <= a < 0x80000000:
+                    continue
+                try:
+                    vt = _u32(p.read_at(a, 4))
+                except OSError:
+                    continue
+                if vt in wanted:
+                    found.append((a, vt))
+    _entity_cache.clear()
+    _entity_cache[p.pid] = (now, found)
+    return found
+
+
 # ---- 隊友無敵：與玩家同陣營、活著的 AI 士兵 -------------------------------------
-_ally_cache = {}       # (pid, player) → (時間, [Actor 位址])
 _flagged_allies = set()  # 由我們打開 godmode bit 的隊友（release 時只清這些）
 
 
@@ -112,29 +152,22 @@ def _actor_ok(p, a, team):
 
 
 def _allies(p, pl):
-    key = (p.pid, pl)
-    hit = _ally_cache.get(key)
-    now = time.monotonic()
-    if hit and now - hit[0] < ALLY_RESCAN:
-        return hit[1]
     team = _u32(p.read_at(pl + TEAM, 4))
-    base = p.read_int(G_ENTITIES_PTR) & 0xFFFFFFFF
-    found = []
-    if base >= 0x10000:
-        step = 64  # 分段讀，避免整塊讀失敗
-        for start in range(1, MAX_GENTITIES, step):
-            n = min(step, MAX_GENTITIES - start)
-            try:
-                block = p.read_at(base + start * EDICT_SIZE, n * EDICT_SIZE)
-            except OSError:
-                break
-            for i in range(n):
-                a = _u32(block, i * EDICT_SIZE + EDICT_ENTITY)
-                if 0x10000 <= a < 0x80000000 and a != pl and _actor_ok(p, a, team):
-                    found.append(a)
-    _ally_cache.clear()
-    _ally_cache[key] = (now, found)
-    return found
+    return [a for a, vt in _entities(p) if vt in ACTOR_VTS and a != pl and _actor_ok(p, a, team)]
+
+
+def _player_turrets(p, pl):
+    """玩家正在用（或最後用過）的架設機槍：擁有者 == 玩家。每次重新確認。"""
+    out = []
+    for a, vt in _entities(p):
+        if vt != TURRET_VT:
+            continue
+        try:
+            if _u32(p.read_at(a, 4)) == TURRET_VT and _u32(p.read_at(a + W_OWNER, 4)) == pl:
+                out.append(a)
+        except OSError:
+            continue
+    return out
 
 
 @_guard
@@ -203,6 +236,13 @@ def _weapons(p, pl):
     return found
 
 
+def _fill_clip(p, w):
+    size0, size1, clip0, clip1 = struct.unpack("<4i", p.read_at(w + W_CLIP_SIZE, 0x10))
+    for i, (size, clip) in enumerate(((size0, clip0), (size1, clip1))):
+        if 0 < size <= 1000 and clip < size:
+            p.write_at(w + W_CLIP + 4 * i, struct.pack("<i", size))
+
+
 @_guard
 def refill_clips(p):
     pl = _player(p)
@@ -214,20 +254,31 @@ def refill_clips(p):
             _weapon_cache.clear()
             continue
         try:
-            size0, size1, clip0, clip1 = struct.unpack("<4i", p.read_at(w + W_CLIP_SIZE, 0x10))
-            for i, (size, clip) in enumerate(((size0, clip0), (size1, clip1))):
-                if 0 < size <= 1000 and clip < size:
-                    p.write_at(w + W_CLIP + 4 * i, struct.pack("<i", size))
+            _fill_clip(p, w)
+        except OSError:
+            continue
+    for t in _player_turrets(p, pl):  # 架設機槍：只補玩家在用的，AI 的機槍不動
+        try:
+            _fill_clip(p, t)
         except OSError:
             continue
 
 
-# ---- 無限備彈：遊戲內建的 Sentient 無限彈藥旗標 --------------------------------
+# ---- 無限備彈：遊戲內建的 Sentient 無限彈藥旗標 + 架設機槍的彈箱 --------------------
 @_guard
 def reserve_on(p):
     pl = _player(p)
-    if pl and p.read_at(pl + UNLIMITED_AMMO, 1) != b"\x01":
+    if not pl:
+        return
+    if p.read_at(pl + UNLIMITED_AMMO, 1) != b"\x01":
         p.write_at(pl + UNLIMITED_AMMO, b"\x01")
+    for t in _player_turrets(p, pl):
+        try:
+            clips, clips_max = struct.unpack("<ii", p.read_at(t + T_CLIPS, 8))
+            if 0 < clips_max <= 100 and clips < clips_max:
+                p.write_at(t + T_CLIPS, struct.pack("<i", clips_max))
+        except OSError:
+            continue
 
 
 @_guard
@@ -265,10 +316,19 @@ def read_status(p):
             mates.append(f"{hp_a:.0f}" + ("*" if god_a else ""))
         except OSError:
             continue
+    turrets = []
+    for t in _player_turrets(p, pl):
+        try:
+            size, _, clip, _ = struct.unpack("<4i", p.read_at(t + W_CLIP_SIZE, 0x10))
+            boxes, boxes_max = struct.unpack("<ii", p.read_at(t + T_CLIPS, 8))
+            turrets.append(f"{clip}/{size}（彈箱 {boxes}/{boxes_max}）")
+        except OSError:
+            continue
     return {
         "血量": f"{hp:.0f} / {hp_max:.0f}" + ("（無敵）" if god else ""),
         "備彈": "無限" if unlimited else "一般",
         "彈匣": "  ".join(clips) if clips else "—",
+        "架設機槍": "  ".join(turrets) if turrets else "—",
         "隊友": (f"{len(mates)} 人存活：" + "  ".join(mates) + "（* = 無敵）") if mates else "—",
     }
 
@@ -285,8 +345,9 @@ GAME = GameDef(
     tagline="二戰太平洋戰場第一人稱射擊（單人戰役）。",
     features=[
         Feature("god", "無限血量", "開啟遊戲內建的無敵模式，並把血量補滿。", (0x76, "F7"), god_on, god_off),
-        Feature("noreload", "無須裝彈", "玩家所有武器的彈匣保持全滿，不用換彈匣。", (0x77, "F8"), refill_clips),
-        Feature("reserve", "無限備彈", "彈匣照常消耗、需要換彈，但備用子彈與手榴彈不會減少。",
+        Feature("noreload", "無須裝彈", "身上武器與正在用的架設機槍，彈匣保持全滿，不用換彈匣。",
+                (0x77, "F8"), refill_clips),
+        Feature("reserve", "無限備彈", "彈匣照常消耗、需要換彈，但身上的備用子彈、手榴彈與架設機槍的彈箱不會減少。",
                 (0x78, "F9"), reserve_on, reserve_off),
         Feature("allies", "隊友無限血量", "同陣營、還活著的隊友開啟無敵並補滿血量（已陣亡或劇情安排的死亡無法挽回）。",
                 (0x2D, "Ins"), allies_on, allies_off),

@@ -12,7 +12,7 @@
 | 遊戲 | 版本 | 功能 |
 |---|---|---|
 | [FrontLine](https://store.steampowered.com/app/4846480/) | Ver.1.49 | 無限子彈、無限生命、移動速度倍率（1–50） |
-| Medal of Honor: Pacific Assault（EA App 版，單人戰役） | 1.2.1.280 | 無限血量、無須裝彈、無限備彈、隊友無限血量 |
+| Medal of Honor: Pacific Assault（EA App 版，單人戰役） | 1.2.1.280 | 無限血量、無須裝彈、無限備彈（含架設機槍）、隊友無限血量 |
 
 ## 使用方式
 
