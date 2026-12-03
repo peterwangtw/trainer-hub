@@ -37,7 +37,7 @@ class GameDef:
     id: str
     name: str
     exe: str
-    steam_appid: int
+    steam_appid: Optional[int]       # None = 不是 Steam 版（例如 EA App，改填 ea_offer）
     version_label: str
     exe_size: Optional[int]          # 用檔案大小確認版本；None 表示不檢查
     tagline: str
@@ -47,3 +47,16 @@ class GameDef:
     settings: List[Setting] = field(default_factory=list)
     fallback_art: Optional[str] = None   # 找不到 Steam 圖片時，用遊戲資料夾內的圖片（相對路徑）
     extra: Dict = field(default_factory=dict)
+    ea_offer: Optional[str] = None   # EA App 的 offerId（InstallData\<遊戲>\base-<offerId>）
+
+    @property
+    def store(self):
+        """顯示用的平台名稱。"""
+        return "Steam" if self.steam_appid is not None else "EA App" if self.ea_offer else "其他"
+
+    @property
+    def key(self):
+        """遊戲庫用的鍵：Steam 是 AppID（int），EA App 是 "ea:<offerId>"，其他用遊戲 id。"""
+        if self.steam_appid is not None:
+            return self.steam_appid
+        return f"ea:{self.ea_offer}" if self.ea_offer else self.id

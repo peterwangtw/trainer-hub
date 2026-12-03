@@ -10,7 +10,7 @@ import tkinter as tk
 import traceback
 import winsound
 
-from . import icon, imaging, steam
+from . import ea, icon, imaging, steam
 from .games import GAMES
 from .memory import Process, find_pid
 
@@ -102,6 +102,13 @@ class Config:
     def set_steam(self, paths, autodetect):
         self.data["steam_paths"] = list(paths)
         self.data["steam_autodetect"] = bool(autodetect)
+        self.save()
+
+    def ea_autodetect(self):
+        return bool(self.data.get("ea_autodetect", True))
+
+    def set_ea(self, autodetect):
+        self.data["ea_autodetect"] = bool(autodetect)
         self.save()
 
 
@@ -392,10 +399,10 @@ class LibraryPage(ScrollArea):
         self.grid_supported = tk.Frame(self.body, bg=C["bg"])
         self.grid_supported.pack(fill="x")
         # 尚未支援
-        self.sec_other = self._section("Steam 已安裝 · 尚未支援", top=36)
+        self.sec_other = self._section("已安裝 · 尚未支援", top=36)
         self.grid_other = tk.Frame(self.body, bg=C["bg"])
         self.grid_other.pack(fill="x", pady=(0, 48))
-        self.empty_other = tk.Label(self.grid_other, text="正在掃描 Steam 遊戲庫…", bg=C["bg"],
+        self.empty_other = tk.Label(self.grid_other, text="正在掃描遊戲庫…", bg=C["bg"],
                                     fg=C["ink3"], font=F["body"])
         self.width = CONTENT_W
         self.resize_listeners.append(self._on_width)
@@ -445,11 +452,11 @@ class LibraryPage(ScrollArea):
         self.sec_other.config(text=str(counts["other"]))
         if counts["other"] == 0:
             if not self.app.scan_done:
-                text = "正在掃描 Steam 遊戲庫…"
+                text = "正在掃描遊戲庫…"
             elif q:
                 text = "沒有符合的遊戲"
             else:
-                text = "找不到 Steam 遊戲。請點右上角 ⚙ → 設定，加入 Steam 安裝目錄或遊戲庫資料夾。"
+                text = "找不到已安裝的遊戲。請點右上角 ⚙ → 設定，加入 Steam 遊戲庫或開啟 EA App 偵測。"
             self.empty_other.config(text=text)
             self.empty_other.grid(row=0, column=0, sticky="w")
         else:
@@ -586,7 +593,8 @@ class TrainerPage(ScrollArea):
         left = tk.Frame(head, bg=C["bg"])
         left.pack(side="left")
         tk.Label(left, text=g.name, bg=C["bg"], fg=C["ink"], font=F["title"]).pack(anchor="w")
-        tk.Label(left, text=f"{g.version_label}  ·  Steam {g.steam_appid}  ·  {g.tagline}",
+        store = f"Steam {g.steam_appid}" if g.steam_appid is not None else g.store
+        tk.Label(left, text=f"{g.version_label}  ·  {store}  ·  {g.tagline}",
                  bg=C["bg"], fg=C["ink2"], font=F["small"]).pack(anchor="w", pady=(2, 8))
         self.status = tk.Label(left, text="", bg=C["bg"], font=F["status"], anchor="w")
         self.status.pack(anchor="w")
@@ -683,10 +691,12 @@ class TrainerPage(ScrollArea):
         if self.session.state != "absent":
             return
         try:
+            if self.game.steam_appid is None:
+                raise OSError("非 Steam 遊戲，直接執行 exe")
             os.startfile(f"steam://rungameid/{self.game.steam_appid}")
         except OSError:
             d = self.app.install_dir(self.game)
-            if d:
+            if d and os.path.isfile(os.path.join(d, self.game.exe)):
                 subprocess.Popen([os.path.join(d, self.game.exe)], cwd=d)
 
     def open_folder(self):
@@ -771,7 +781,7 @@ class Dropdown:
 
 
 class SettingsDialog(tk.Toplevel):
-    """設定視窗：Steam 遊戲庫路徑（自動偵測 + 多個自訂路徑）。"""
+    """設定視窗：Steam 遊戲庫路徑（自動偵測 + 多個自訂路徑）、EA App 偵測開關。"""
 
     def __init__(self, app):
         super().__init__(app.root, bg=C["bg"])
@@ -779,7 +789,7 @@ class SettingsDialog(tk.Toplevel):
         self.title("設定")
         self.transient(app.root)
         self.resizable(False, True)
-        w, h = 720, 640
+        w, h = 720, 760
         rx, ry = app.root.winfo_rootx(), app.root.winfo_rooty()
         self.geometry(f"{w}x{h}+{rx + (app.root.winfo_width() - w) // 2}+{ry + 60}")
         self.minsize(w, 420)
@@ -824,6 +834,25 @@ class SettingsDialog(tk.Toplevel):
         flat_button(bar, "+  新增路徑", self.add_row, C["yellow"], C["ink"], C["yellow_hover"],
                     font=(SANS, 9, "bold"), padx=12, pady=4).pack(side="right")
 
+        # EA App（固定在底部，自訂路徑清單佔剩下的高度）
+        ea_sec = tk.Frame(body, bg=C["bg"])
+        ea_sec.pack(side="bottom", fill="x", pady=(18, 0))
+        tk.Label(ea_sec, text="EA App", bg=C["bg"], fg=C["ink"], font=F["section"]).pack(anchor="w")
+        tk.Label(ea_sec, text="讀取 EA App 的已安裝清單與封面快取（只讀）。封面只有在 EA App 裡開過遊戲頁面才會有。",
+                 bg=C["bg"], fg=C["ink2"], font=F["small"], wraplength=660, justify="left").pack(anchor="w", pady=(4, 12))
+        ea_card = tk.Frame(ea_sec, bg=C["card"], highlightthickness=1, highlightbackground=C["line"])
+        ea_card.pack(fill="x")
+        ea_in = tk.Frame(ea_card, bg=C["card"])
+        ea_in.pack(fill="x", padx=16, pady=12)
+        self.ea_toggle = Toggle(ea_in, self._on_ea)
+        self.ea_toggle.pack(side="right")
+        tk.Label(ea_in, text="自動偵測 EA App 遊戲", bg=C["card"], fg=C["ink"], font=F["btn"]).pack(anchor="w")
+        self.ea_info = tk.Label(ea_in, text=ea.summary(), bg=C["card"], fg=C["ink3"], font=F["small"],
+                                anchor="w", justify="left")
+        self.ea_info.pack(anchor="w", pady=(2, 0))
+        self.ea_toggle.set(app.cfg.ea_autodetect())
+        self._on_ea(app.cfg.ea_autodetect())
+
         self.list_area = ScrollArea(body)
         self.list_area.body.pack_configure(padx=0)
         self.list_area.pack(fill="both", expand=True)
@@ -845,6 +874,9 @@ class SettingsDialog(tk.Toplevel):
 
     def _on_auto(self, value):
         self.auto_info.config(fg=C["ink3"] if value else C["off"])
+
+    def _on_ea(self, value):
+        self.ea_info.config(fg=C["ink3"] if value else C["off"])
 
     def _refresh_empty(self):
         if self.rows:
@@ -913,6 +945,7 @@ class SettingsDialog(tk.Toplevel):
             if p and steam.normalize(p).lower() not in (steam.normalize(x).lower() for x in paths):
                 paths.append(steam.normalize(p))
         self.app.cfg.set_steam(paths, self.auto_toggle.state)
+        self.app.cfg.set_ea(self.ea_toggle.state)
         self.destroy()
         self.app.rescan()
 
@@ -1043,51 +1076,66 @@ class App:
         self.nav_game.config(text=f"›   {self.sessions[game_id].game.name}")
         self._show(self.pages[game_id])
 
-    # --- Steam 與圖片 ---
+    # --- 遊戲庫（Steam / EA App）與圖片 ---
     def install_dir(self, game):
-        info = self.steam_games.get(game.steam_appid)
-        return info["dir"] if info else None
+        info = self.steam_games.get(game.key)
+        return (info["dir"] or None) if info else None
 
     def rescan(self):
         if self.scanning:
             self.rescan_pending = True  # 掃描完成後再掃一次（例如掃描中儲存了新設定）
             return
         self.scanning = True
-        args = (self.cfg.steam_paths(), self.cfg.steam_autodetect())
+        args = (self.cfg.steam_paths(), self.cfg.steam_autodetect(), self.cfg.ea_autodetect())
         threading.Thread(target=self._scan_steam, args=args, daemon=True).start()
 
     def _art_jobs(self, games, art_roots):
         jobs = []
-        supported_ids = {g.steam_appid: g for g in GAMES}
+        supported_ids = {g.key: g for g in GAMES}
         # 已支援的遊戲排前面，先轉換
         for appid, info in sorted(games.items(), key=lambda kv: kv[0] not in supported_ids):
             g = supported_ids.get(appid)
-            cap, mode = steam.find_art(art_roots, appid, "capsule"), "cover"
-            if not cap and g and g.fallback_art:
+            offer = info.get("offer")
+            if offer:  # EA App：只有橫幅與 logo，卡片用橫幅裁切
+                art = lambda kind: ea.find_art(offer, kind)
+                cap, mode = art("hero"), "cover"
+            else:
+                art = lambda kind: steam.find_art(art_roots, appid, kind)
+                cap, mode = art("capsule"), "cover"
+            if not cap and g and g.fallback_art and info["dir"]:
                 p = os.path.join(info["dir"], g.fallback_art)
                 cap = p if os.path.isfile(p) else None
-            if not cap:  # 沒有直式封面時，把橫式標頭圖置中顯示
-                cap, mode = steam.find_art(art_roots, appid, "header"), "contain"
+            if not cap and not offer:  # 沒有直式封面時，把橫式標頭圖置中顯示
+                cap, mode = art("header"), "contain"
+            name = str(appid).replace(":", "_")  # 檔名不能有冒號（ea:Origin.SFT…）
             if cap:
-                dst = os.path.join(CACHE_DIR, f"{appid}_card{'' if g else '_gray'}.png")
+                dst = os.path.join(CACHE_DIR, f"{name}_card{'' if g else '_gray'}.png")
                 jobs.append(((appid, "capsule"), dict(src=cap, dst=dst, w=CARD_W, h=CARD_H, mode=mode, gray=not g)))
             if g:
-                hero = steam.find_art(art_roots, appid, "hero")
+                hero = art("hero")
                 if hero:
-                    dst = os.path.join(CACHE_DIR, f"{appid}_hero.png")
+                    dst = os.path.join(CACHE_DIR, f"{name}_hero.png")
                     jobs.append(((appid, "hero"), dict(src=hero, dst=dst, w=CONTENT_W, h=HERO_H, mode="cover")))
-                logo = steam.find_art(art_roots, appid, "logo")
+                logo = art("logo")
                 if logo:
-                    dst = os.path.join(CACHE_DIR, f"{appid}_logo.png")
+                    dst = os.path.join(CACHE_DIR, f"{name}_logo.png")
                     jobs.append(((appid, "logo"), dict(src=logo, dst=dst, w=360, h=200, mode="contain")))
         return jobs
 
-    def _scan_steam(self, custom_paths, autodetect):
-        """背景執行緒：掃描 Steam → 通知介面建立卡片 → 逐張轉換圖片。"""
+    def _scan_steam(self, custom_paths, autodetect, ea_autodetect):
+        """背景執行緒：掃描 Steam / EA App → 通知介面建立卡片 → 逐張轉換圖片。"""
         libraries, art_roots = steam.resolve(custom_paths, autodetect)
         games = steam.installed_games(libraries)
-        for g in GAMES:  # 不是透過 Steam 安裝時也要顯示
-            games.setdefault(g.steam_appid, {"appid": g.steam_appid, "name": g.name, "dir": ""})
+        for info in games.values():
+            info["store"] = "Steam"
+        if ea_autodetect:
+            try:
+                games.update(ea.installed_games())
+            except OSError:
+                pass
+        for g in GAMES:  # 沒掃到（未安裝、或關閉偵測）時也要顯示已支援的遊戲
+            games.setdefault(g.key, {"appid": g.key, "name": g.name, "dir": "", "store": g.store,
+                                     "offer": g.ea_offer})
         self.ui_queue.put(("games", games, libraries, art_roots))
         for key, job in self._art_jobs(games, art_roots):
             if imaging.convert(**job):
@@ -1115,7 +1163,7 @@ class App:
     def _on_games(self, games):
         self.steam_games = games
         self.scan_done = True
-        supported = {g.steam_appid for g in GAMES}
+        supported = {g.key for g in GAMES}
         self.library.cards = [(c, s) for c, s in self.library.cards if s == "supported"]
         for card in self.other_cards.values():
             card.destroy()
@@ -1123,7 +1171,7 @@ class App:
         for appid, info in sorted(games.items(), key=lambda kv: kv[1]["name"].lower()):
             if appid in supported:
                 continue
-            card = GameCard(self.library.grid_other, info["name"], "尚未支援", C["ink3"])
+            card = GameCard(self.library.grid_other, info["name"], f"{info.get('store', 'Steam')}  ·  尚未支援", C["ink3"])
             self.other_cards[appid] = card
             self.library.add_card(card, "other")
         self.library.layout()
@@ -1133,19 +1181,19 @@ class App:
         appid, kind = key
         if kind == "capsule":
             card = self.other_cards.get(appid) or next(
-                (self.supported_cards[g.id] for g in GAMES if g.steam_appid == appid), None)
+                (self.supported_cards[g.id] for g in GAMES if g.key == appid), None)
             if card:
                 card.set_image(path)
         else:
             for g in GAMES:
-                if g.steam_appid == appid:
+                if g.key == appid:
                     self._apply_art_to_page(g.id)
 
     def _apply_art_to_page(self, game_id):
         page = self.pages.get(game_id)
         if not page:
             return
-        appid = page.game.steam_appid
+        appid = page.game.key
         page.set_art(self.art.get((appid, "hero")), self.art.get((appid, "logo")))
 
     # --- 快捷鍵 ---
@@ -1253,11 +1301,11 @@ class App:
         for gid, card in self.supported_cards.items():
             s = self.sessions[gid]
             if s.active:
-                card.set_sub(f"● 修改器運作中  ·  {s.game.version_label}", C["orange"])
+                card.set_sub(f"● 修改器運作中  ·  {s.game.store}", C["orange"])
             elif s.state == "ok":
-                card.set_sub(f"● 執行中  ·  {s.game.version_label}", C["green"])
+                card.set_sub(f"● 執行中  ·  {s.game.store}", C["green"])
             else:
-                card.set_sub(f"已支援  ·  {s.game.version_label}", C["ink3"])
+                card.set_sub(f"{s.game.store}  ·  {s.game.version_label}", C["ink3"])
 
     def detect(self):
         for s in self.sessions.values():

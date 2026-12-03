@@ -4,7 +4,7 @@
 
 - 免安裝：內建精簡的 Python 執行環境（`runtime/`），雙擊 `launcher.bat` 即可使用
 - 自動偵測遊戲是否執行、版本是否相符；版本不符時自動停用
-- 遊戲庫會列出本機 Steam 已安裝的遊戲（使用 Steam 本機快取的封面）
+- 遊戲庫會列出本機 Steam 與 EA App 已安裝的遊戲（使用兩者本機快取的封面）
 - 所有設定只存在程式資料夾內的 `config.json`，不修改系統設定或環境變數
 
 ## 支援的遊戲
@@ -36,12 +36,18 @@
 用「+ 新增路徑」加入 Steam 安裝目錄或任何含 `steamapps` 的遊戲庫資料夾（可加多個，− 刪除）。
 封面圖片取自 Steam 安裝目錄的本機快取，只加入遊戲庫時會列出遊戲但沒有圖片。
 
+### EA App
+
+預設會讀取 EA App 的已安裝清單（`%ProgramData%\EA Desktop\InstallData` 與 EA 安裝程式寫入的登錄檔，只讀），
+封面取自 EA App 的本機快取（在 EA App 裡開過遊戲頁面才會有）。可在 **⚙ → 設定** 關閉。
+
 出問題時執行 `launcher.bat debug` 可看到錯誤訊息，或查看 `launcher_error.log`。
 
 ## 運作原理
 
 - 以 Windows API（`ReadProcessMemory` / `WriteProcessMemory`）讀寫遊戲程序記憶體
 - 位址以「模組基址 + 偏移」表示，支援 ASLR
+- EA App 遊戲以 offerId 對應：安裝清單在 `InstallData\<遊戲>\base-<offerId>`，封面快取檔名是 `sha256(offerId)` 的 alias
 - 移動速度會修改遊戲程式碼中的常數；修改前會比對原始指令，關閉修改器或關閉啟動器時自動還原
 - 介面使用 tkinter；圖片以 Windows 內建的 GDI+ 轉換，無第三方套件
 
@@ -73,6 +79,7 @@ app/
   main.py               介面與修改器邏輯
   memory.py             程序記憶體讀寫
   steam.py              Steam 遊戲庫掃描
+  ea.py                 EA App 遊戲庫掃描
   imaging.py            GDI+ 圖片縮放
   icon.py               App 圖示（程式產生的像素圖）
   games/
