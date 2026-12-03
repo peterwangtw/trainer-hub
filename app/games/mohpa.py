@@ -279,6 +279,7 @@ GAME = GameDef(
     exe="mohpa.exe",
     steam_appid=None,
     ea_offer="Origin.SFT.50.0000157",
+    ea_content="1019521",
     version_label="1.2.1.280",
     exe_size=9729968,
     tagline="二戰太平洋戰場第一人稱射擊（單人戰役）。",

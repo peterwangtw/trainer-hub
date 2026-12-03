@@ -107,7 +107,11 @@ class Config:
     def ea_autodetect(self):
         return bool(self.data.get("ea_autodetect", True))
 
-    def set_ea(self, autodetect):
+    def ea_paths(self):
+        return [p for p in self.data.get("ea_paths", []) if isinstance(p, str)]
+
+    def set_ea(self, paths, autodetect):
+        self.data["ea_paths"] = list(paths)
         self.data["ea_autodetect"] = bool(autodetect)
         self.save()
 
@@ -963,7 +967,7 @@ class SettingsDialog(tk.Toplevel):
             if p and steam.normalize(p).lower() not in (steam.normalize(x).lower() for x in paths):
                 paths.append(steam.normalize(p))
         self.app.cfg.set_steam(paths, self.auto_toggle.state)
-        self.app.cfg.set_ea(self.ea_toggle.state)
+        self.app.cfg.set_ea(self.app.cfg.ea_paths(), self.ea_toggle.state)
         self.destroy()
         self.app.rescan()
 
@@ -1104,7 +1108,7 @@ class App:
             self.rescan_pending = True  # 掃描完成後再掃一次（例如掃描中儲存了新設定）
             return
         self.scanning = True
-        args = (self.cfg.steam_paths(), self.cfg.steam_autodetect(), self.cfg.ea_autodetect())
+        args = (self.cfg.steam_paths(), self.cfg.steam_autodetect(), self.cfg.ea_paths(), self.cfg.ea_autodetect())
         threading.Thread(target=self._scan_steam, args=args, daemon=True).start()
 
     def _art_jobs(self, games, art_roots):
@@ -1140,17 +1144,17 @@ class App:
                     jobs.append(((appid, "logo"), dict(src=logo, dst=dst, w=360, h=200, mode="contain")))
         return jobs
 
-    def _scan_steam(self, custom_paths, autodetect, ea_autodetect):
+    def _scan_steam(self, custom_paths, autodetect, ea_paths, ea_autodetect):
         """背景執行緒：掃描 Steam / EA App → 通知介面建立卡片 → 逐張轉換圖片。"""
         libraries, art_roots = steam.resolve(custom_paths, autodetect)
         games = steam.installed_games(libraries)
         for info in games.values():
             info["store"] = "Steam"
-        if ea_autodetect:
-            try:
-                games.update(ea.installed_games())
-            except OSError:
-                pass
+        try:
+            known = {g.ea_content: g.key for g in GAMES if g.ea_content}
+            games.update(ea.installed_games(ea_paths, ea_autodetect, known))
+        except OSError:
+            pass
         for g in GAMES:  # 沒掃到（未安裝、或關閉偵測）時也要顯示已支援的遊戲
             games.setdefault(g.key, {"appid": g.key, "name": g.name, "dir": "", "store": g.store,
                                      "offer": g.ea_offer})

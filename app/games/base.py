@@ -48,6 +48,7 @@ class GameDef:
     fallback_art: Optional[str] = None   # 找不到 Steam 圖片時，用遊戲資料夾內的圖片（相對路徑）
     extra: Dict = field(default_factory=dict)
     ea_offer: Optional[str] = None   # EA App 的 offerId（InstallData\<遊戲>\base-<offerId>）
+    ea_content: Optional[str] = None  # installerdata.xml 的 contentID：自訂 EA 路徑掃到時對應回這張卡片
 
     @property
     def store(self):
