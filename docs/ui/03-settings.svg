@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="780" viewBox="0 0 1700 780"><defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="1.5" height="1.5" fill="#D3D1CB"/></pattern></defs><rect width="100%" height="100%" fill="#E4E4E4"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1602" viewBox="0 0 1700 1602"><defs><pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="1.5" height="1.5" fill="#D3D1CB"/></pattern></defs><rect width="100%" height="100%" fill="#E4E4E4"/>
 <text x="80" y="66" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="14" font-weight="700" fill="#555555" text-anchor="start">03 · 設定視窗</text>
-<text x="187.2" y="66" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#888888" text-anchor="start">720 × 640（modal，可縱向拉長）</text>
-<rect x="80" y="80" width="720" height="640" rx="0" fill="#ECEBE7"/>
+<text x="187.2" y="66" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#888888" text-anchor="start">720 × 790（3 列自訂路徑；高度隨內容）</text>
+<rect x="80" y="80" width="720" height="790" rx="0" fill="#ECEBE7"/>
 <rect x="80" y="80" width="720" height="56" rx="0" fill="#202020"/>
 <text x="104" y="116" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="19" font-weight="700" fill="#F5F5F2" text-anchor="start">設定</text>
 <text x="104" y="172" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="16" font-weight="700" fill="#0E0E0E" text-anchor="start">Steam 遊戲庫</text>
@@ -39,11 +39,18 @@
 <text x="670.0" y="566.96" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="700" fill="#0E0E0E" text-anchor="middle">瀏覽…</text>
 <rect x="710" y="550" width="54" height="26" rx="0" fill="#F6F5F2"/>
 <text x="737.0" y="568.04" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="14" font-weight="700" fill="#0E0E0E" text-anchor="middle">−</text>
-<line x1="80" y1="648" x2="800" y2="648" stroke="#D8D6D0" stroke-width="1"/>
-<rect x="628" y="664" width="148" height="36" rx="0" fill="#F04E23"/>
-<text x="702.0" y="686.68" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">儲存並重新掃描</text>
-<rect x="556" y="664" width="62" height="36" rx="0" fill="#FFFFFF"/>
-<text x="587.0" y="686.68" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="middle">取消</text>
+<text x="104" y="660" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="16" font-weight="700" fill="#0E0E0E" text-anchor="start">EA App</text>
+<text x="104" y="684" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="400" fill="#5D5B56" text-anchor="start">讀取 EA App 的已安裝清單與封面快取（只讀）。封面只有在 EA App 裡開過遊戲頁面才會有。</text>
+<rect x="104" y="702" width="672" height="72" rx="0" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/>
+<text x="120" y="730" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">自動偵測 EA App 遊戲</text>
+<text x="120" y="752" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="400" fill="#8F8D88" text-anchor="start">C:\ProgramData\EA Desktop\InstallData  ·  3 款遊戲</text>
+<rect x="712" y="725" width="48" height="26" rx="13.0" fill="#F04E23"/>
+<circle cx="747.0" cy="738.0" r="10.0" fill="#FFFFFF"/>
+<line x1="80" y1="802" x2="800" y2="802" stroke="#D8D6D0" stroke-width="1"/>
+<rect x="628" y="818" width="148" height="36" rx="0" fill="#F04E23"/>
+<text x="702.0" y="840.68" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">儲存並重新掃描</text>
+<rect x="556" y="818" width="62" height="36" rx="0" fill="#FFFFFF"/>
+<text x="587.0" y="840.68" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="middle">取消</text>
 <line x1="56" y1="80" x2="56" y2="136" stroke="#E8368F" stroke-width="1"/>
 <line x1="51" y1="80" x2="61" y2="80" stroke="#E8368F" stroke-width="1"/>
 <line x1="51" y1="136" x2="61" y2="136" stroke="#E8368F" stroke-width="1"/>
@@ -72,8 +79,46 @@
 <text x="106" y="380" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
 <circle cx="106" cy="462" r="11" fill="#E8368F"/>
 <text x="106" y="466" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
-<circle cx="610" cy="658" r="11" fill="#E8368F"/>
-<text x="610" y="662" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<circle cx="106" cy="716" r="11" fill="#E8368F"/>
+<text x="106" y="720" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<circle cx="610" cy="812" r="11" fill="#E8368F"/>
+<text x="610" y="816" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="80" y="956" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="14" font-weight="700" fill="#555555" text-anchor="start">03c · 設定視窗（沒有自訂路徑）</text>
+<text x="307.04" y="956" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#888888" text-anchor="start">720 × 572（清單只佔一行）</text>
+<rect x="80" y="970" width="720" height="572" rx="0" fill="#ECEBE7"/>
+<rect x="80" y="970" width="720" height="56" rx="0" fill="#202020"/>
+<text x="104" y="1006" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="19" font-weight="700" fill="#F5F5F2" text-anchor="start">設定</text>
+<text x="104" y="1062" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="16" font-weight="700" fill="#0E0E0E" text-anchor="start">Steam 遊戲庫</text>
+<text x="104" y="1086" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="400" fill="#5D5B56" text-anchor="start">可以填 Steam 安裝目錄，或任何含有 steamapps 的遊戲庫資料夾。封面圖片只存在 Steam</text>
+<text x="104" y="1104" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="400" fill="#5D5B56" text-anchor="start">安裝目錄裡，只加入遊戲庫時會列出遊戲但沒有圖片。</text>
+<rect x="104" y="1122" width="672" height="72" rx="0" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/>
+<text x="120" y="1150" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">自動偵測 Steam 安裝位置</text>
+<text x="120" y="1172" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="400" fill="#8F8D88" text-anchor="start">C:\Program Files (x86)\Steam  ·  Steam 安裝目錄，含 2 個遊戲庫，24 款遊戲</text>
+<rect x="712" y="1145" width="48" height="26" rx="13.0" fill="#F04E23"/>
+<circle cx="747.0" cy="1158.0" r="10.0" fill="#FFFFFF"/>
+<text x="104" y="1232" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">自訂路徑</text>
+<rect x="672" y="1214" width="104" height="28" rx="0" fill="#FFF78B"/>
+<text x="724.0" y="1232.32" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#0E0E0E" text-anchor="middle">+  新增路徑</text>
+<text x="104" y="1274" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="400" fill="#8F8D88" text-anchor="start">尚未加入自訂路徑。按「+ 新增路徑」加入。</text>
+<text x="104" y="1332" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="16" font-weight="700" fill="#0E0E0E" text-anchor="start">EA App</text>
+<text x="104" y="1356" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="400" fill="#5D5B56" text-anchor="start">讀取 EA App 的已安裝清單與封面快取（只讀）。封面只有在 EA App 裡開過遊戲頁面才會有。</text>
+<rect x="104" y="1374" width="672" height="72" rx="0" fill="#FFFFFF" stroke="#D8D6D0" stroke-width="1"/>
+<text x="120" y="1402" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">自動偵測 EA App 遊戲</text>
+<text x="120" y="1424" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="400" fill="#8F8D88" text-anchor="start">C:\ProgramData\EA Desktop\InstallData  ·  3 款遊戲</text>
+<rect x="712" y="1397" width="48" height="26" rx="13.0" fill="#F04E23"/>
+<circle cx="747.0" cy="1410.0" r="10.0" fill="#FFFFFF"/>
+<line x1="80" y1="1474" x2="800" y2="1474" stroke="#D8D6D0" stroke-width="1"/>
+<rect x="628" y="1490" width="148" height="36" rx="0" fill="#F04E23"/>
+<text x="702.0" y="1512.68" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">儲存並重新掃描</text>
+<rect x="556" y="1490" width="62" height="36" rx="0" fill="#FFFFFF"/>
+<text x="587.0" y="1512.68" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="middle">取消</text>
+<line x1="820" y1="1254" x2="820" y2="1284" stroke="#E8368F" stroke-width="1"/>
+<line x1="815" y1="1254" x2="825" y2="1254" stroke="#E8368F" stroke-width="1"/>
+<line x1="815" y1="1284" x2="825" y2="1284" stroke="#E8368F" stroke-width="1"/>
+<rect x="808.84" y="1260.0" width="22.32" height="18" rx="3" fill="#E8368F"/>
+<text x="820" y="1273.0" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">30</text>
+<circle cx="84" cy="1268" r="11" fill="#E8368F"/>
+<text x="84" y="1272" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
 <text x="860" y="66" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="14" font-weight="700" fill="#555555" text-anchor="start">03b · 齒輪選單</text>
 <text x="975.04" y="66" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#888888" text-anchor="start">下拉，place 在主視窗</text>
 <rect x="860" y="80" width="420" height="54" rx="0" fill="#202020"/>
@@ -89,11 +134,11 @@
 <text x="876" y="242" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">· 項目 hover：底色 #F6F5F2</text>
 <text x="876" y="264" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">· 齒輪 hover：#3A3A3A</text>
 <circle cx="1090" cy="146" r="11" fill="#E8368F"/>
-<text x="1090" y="150" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="1090" y="150" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
 <text x="860" y="340" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="15" font-weight="700" fill="#0E0E0E" text-anchor="start">註解</text>
 <circle cx="871" cy="366" r="11" fill="#E8368F"/>
 <text x="871" y="370" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-<text x="890" y="370" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">自動偵測</text>
+<text x="890" y="370" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">自動偵測 Steam</text>
 <text x="890" y="390" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">讀登錄檔 SteamPath + libraryfolders.vdf。</text>
 <text x="890" y="408" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">關閉時說明文字變淡。</text>
 <circle cx="871" cy="436" r="11" fill="#E8368F"/>
@@ -112,11 +157,23 @@
 <text x="890" y="600" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">（例如外接硬碟暫時沒插）。</text>
 <circle cx="871" cy="628" r="11" fill="#E8368F"/>
 <text x="871" y="632" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
-<text x="890" y="632" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">頁尾</text>
-<text x="890" y="652" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">取消（白）／儲存並重新掃描（橘）。</text>
-<text x="890" y="670" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">掃描中儲存會排隊，完成後再掃一次。</text>
-<circle cx="871" cy="698" r="11" fill="#E8368F"/>
-<text x="871" y="702" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
-<text x="890" y="702" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">齒輪選單</text>
-<text x="890" y="722" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">目前只有「設定」一項。</text>
+<text x="890" y="632" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">EA App</text>
+<text x="890" y="652" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">讀 InstallData 與登錄檔（只讀）。找不到時</text>
+<text x="890" y="670" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">顯示「這台電腦上找不到 EA App」。</text>
+<text x="890" y="688" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">關閉時說明文字變淡。</text>
+<circle cx="871" cy="716" r="11" fill="#E8368F"/>
+<text x="871" y="720" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="890" y="720" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">頁尾</text>
+<text x="890" y="740" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">取消（白）／儲存並重新掃描（橘）。</text>
+<text x="890" y="758" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">掃描中儲存會排隊，完成後再掃一次。</text>
+<circle cx="871" cy="786" r="11" fill="#E8368F"/>
+<text x="871" y="790" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="890" y="790" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">空狀態</text>
+<text x="890" y="810" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">沒有自訂路徑時清單只佔一行說明，</text>
+<text x="890" y="828" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">視窗高度跟著縮小，不留空白格子。</text>
+<text x="890" y="846" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">清單超過 300 才出現捲軸。</text>
+<circle cx="871" cy="874" r="11" fill="#E8368F"/>
+<text x="871" y="878" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="890" y="878" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">齒輪選單</text>
+<text x="890" y="898" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">目前只有「設定」一項。</text>
 </svg>

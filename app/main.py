@@ -788,11 +788,11 @@ class SettingsDialog(tk.Toplevel):
         self.app = app
         self.title("設定")
         self.transient(app.root)
-        self.resizable(False, True)
-        w, h = 720, 760
+        self.resizable(False, False)  # 高度依內容自動調整（見 _fit）
+        self.w = 720
         rx, ry = app.root.winfo_rootx(), app.root.winfo_rooty()
-        self.geometry(f"{w}x{h}+{rx + (app.root.winfo_width() - w) // 2}+{ry + 60}")
-        self.minsize(w, 420)
+        self.pos = (rx + (app.root.winfo_width() - self.w) // 2, ry + 60)
+        self.geometry(f"{self.w}x600+{self.pos[0]}+{self.pos[1]}")
 
         head = tk.Frame(self, bg=C["nav"])
         head.pack(fill="x")
@@ -855,7 +855,7 @@ class SettingsDialog(tk.Toplevel):
 
         self.list_area = ScrollArea(body)
         self.list_area.body.pack_configure(padx=0)
-        self.list_area.pack(fill="both", expand=True)
+        self.list_area.pack(fill="x")  # 不撐滿：沒有路徑時只佔一行說明
         self.list_area.canvas.bind("<Configure>", self._list_resize)  # 取代置中邏輯，填滿寬度
         self.empty = tk.Label(self.list_area.body, text="尚未加入自訂路徑。按「+ 新增路徑」加入。",
                               bg=C["bg"], fg=C["ink3"], font=F["small"])
@@ -878,11 +878,29 @@ class SettingsDialog(tk.Toplevel):
     def _on_ea(self, value):
         self.ea_info.config(fg=C["ink3"] if value else C["off"])
 
+    LIST_MAX_H = 300  # 自訂路徑清單最多顯示的高度，超過才捲動
+
     def _refresh_empty(self):
         if self.rows:
             self.empty.pack_forget()
         else:
             self.empty.pack(anchor="w", pady=6)
+        self._fit()
+
+    def _fit(self):
+        """清單高度 = 內容高度（上限 LIST_MAX_H），視窗高度跟著內容縮放。"""
+        self.update_idletasks()
+        la = self.list_area
+        content = la.inner.winfo_reqheight()
+        la.canvas.configure(height=min(content, self.LIST_MAX_H))
+        if content > self.LIST_MAX_H:
+            if not la.vsb.winfo_ismapped():
+                la.vsb.pack(side="right", fill="y", before=la.canvas)
+        else:
+            la.vsb.pack_forget()
+            la.canvas.yview_moveto(0)
+        self.update_idletasks()
+        self.geometry(f"{self.w}x{self.winfo_reqheight()}+{self.pos[0]}+{self.pos[1]}")
 
     def add_row(self, path="", focus=True):
         row = tk.Frame(self.list_area.body, bg=C["card"], highlightthickness=1, highlightbackground=C["line"])

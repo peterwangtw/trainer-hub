@@ -137,40 +137,41 @@
 <circle cx="1331" cy="238" r="11" fill="#E8368F"/>
 <text x="1331" y="242" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
 <text x="1350" y="242" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">橫幅</text>
-<text x="1350" y="262" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">Steam hero 圖 + Logo 疊在左下。</text>
+<text x="1350" y="262" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">Steam hero 圖或 EA App 橫幅 + Logo 疊在左下。</text>
 <text x="1350" y="280" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">沒有圖時：深色底 + Georgia 斜體遊戲名。</text>
 <circle cx="1331" cy="308" r="11" fill="#E8368F"/>
 <text x="1331" y="312" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
 <text x="1350" y="312" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">標題與狀態</text>
-<text x="1350" y="332" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">遊戲名 Georgia 30pt；中繼資訊 9pt；</text>
-<text x="1350" y="350" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">狀態：● 執行中（綠）／● 未偵測（灰）／</text>
-<text x="1350" y="368" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">● 版本不符、無法存取（琥珀）。</text>
-<circle cx="1331" cy="396" r="11" fill="#E8368F"/>
-<text x="1331" y="400" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
-<text x="1350" y="400" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">動作按鈕</text>
-<text x="1350" y="420" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">遊戲資料夾（黃，次要）、啟動遊戲</text>
-<text x="1350" y="438" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">（橘，主要；遊戲已執行時無作用）。</text>
-<circle cx="1331" cy="466" r="11" fill="#E8368F"/>
-<text x="1331" y="470" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
-<text x="1350" y="470" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">修改器總開關</text>
-<text x="1350" y="490" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">每次啟動預設關閉。說明文字隨狀態：</text>
-<text x="1350" y="508" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">關閉（灰）／開啟＋執行中（綠）／</text>
-<text x="1350" y="526" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">開啟＋等待遊戲（琥珀）。</text>
-<circle cx="1331" cy="554" r="11" fill="#E8368F"/>
-<text x="1331" y="558" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
-<text x="1350" y="558" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">開關型功能</text>
-<text x="1350" y="578" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">快捷鍵標籤 + 開關。開啟任一功能會</text>
-<text x="1350" y="596" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">自動打開總開關。總開關關閉時，</text>
-<text x="1350" y="614" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">已開啟的功能顯示淡橘 #F4A58F。</text>
-<circle cx="1331" cy="642" r="11" fill="#E8368F"/>
-<text x="1331" y="646" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
-<text x="1350" y="646" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">數值型功能</text>
-<text x="1350" y="666" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">滑桿 / − + / 數字輸入 / 快捷鍵四種</text>
-<text x="1350" y="684" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">輸入同步。值 1 = 遊戲原本行為。</text>
-<text x="1350" y="702" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">按住快捷鍵 0.4s 後每 0.08s 連續調整。</text>
-<circle cx="1331" cy="730" r="11" fill="#E8368F"/>
-<text x="1331" y="734" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
-<text x="1350" y="734" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">即時數值</text>
-<text x="1350" y="754" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">Consolas 等寬字，每秒更新。</text>
-<text x="1350" y="772" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">遊戲未執行時顯示提示文字。</text>
+<text x="1350" y="332" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">遊戲名 Georgia 30pt；中繼資訊 9pt</text>
+<text x="1350" y="350" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">（版本 · Steam AppID 或「EA App」· 介紹）；</text>
+<text x="1350" y="368" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">狀態：● 執行中（綠）／● 未偵測（灰）／</text>
+<text x="1350" y="386" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">● 版本不符、無法存取（琥珀）。</text>
+<circle cx="1331" cy="414" r="11" fill="#E8368F"/>
+<text x="1331" y="418" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="1350" y="418" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">動作按鈕</text>
+<text x="1350" y="438" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">遊戲資料夾（黃，次要）、啟動遊戲</text>
+<text x="1350" y="456" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">（橘，主要；遊戲已執行時無作用）。</text>
+<circle cx="1331" cy="484" r="11" fill="#E8368F"/>
+<text x="1331" y="488" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="1350" y="488" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">修改器總開關</text>
+<text x="1350" y="508" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">每次啟動預設關閉。說明文字隨狀態：</text>
+<text x="1350" y="526" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">關閉（灰）／開啟＋執行中（綠）／</text>
+<text x="1350" y="544" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">開啟＋等待遊戲（琥珀）。</text>
+<circle cx="1331" cy="572" r="11" fill="#E8368F"/>
+<text x="1331" y="576" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="1350" y="576" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">開關型功能</text>
+<text x="1350" y="596" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">快捷鍵標籤 + 開關。開啟任一功能會</text>
+<text x="1350" y="614" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">自動打開總開關。總開關關閉時，</text>
+<text x="1350" y="632" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">已開啟的功能顯示淡橘 #F4A58F。</text>
+<circle cx="1331" cy="660" r="11" fill="#E8368F"/>
+<text x="1331" y="664" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="1350" y="664" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">數值型功能</text>
+<text x="1350" y="684" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">滑桿 / − + / 數字輸入 / 快捷鍵四種</text>
+<text x="1350" y="702" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">輸入同步。值 1 = 遊戲原本行為。</text>
+<text x="1350" y="720" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">按住快捷鍵 0.4s 後每 0.08s 連續調整。</text>
+<circle cx="1331" cy="748" r="11" fill="#E8368F"/>
+<text x="1331" y="752" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+<text x="1350" y="752" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="13" font-weight="700" fill="#0E0E0E" text-anchor="start">即時數值</text>
+<text x="1350" y="772" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">Consolas 等寬字，每秒更新。</text>
+<text x="1350" y="790" font-family="'Microsoft JhengHei UI','Microsoft JhengHei','Noto Sans TC',sans-serif" font-size="12" font-weight="400" fill="#5D5B56" text-anchor="start">遊戲未執行時顯示提示文字。</text>
 </svg>

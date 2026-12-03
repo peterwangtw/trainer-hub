@@ -246,14 +246,15 @@ def screen_library():
     s.text(cx - 164, fy + 54 + 178, "⌕   搜尋遊戲名稱", 13, C["ink3"])
     L = fx + 70
     section(s, L, fy + 320, 1040, "已支援的遊戲", 2)
-    card(s, L, fy + 340, "Sample Game", "●  執行中 · Ver.1.0", C["green"])
-    card(s, L + 202, fy + 340, "Another Game", "已支援 · Ver.2.3", C["ink3"], state="hover")
-    section(s, L, fy + 712, 1040, "Steam 已安裝 · 尚未支援", 24)
+    card(s, L, fy + 340, "Sample Game", "●  執行中 · Steam", C["green"])
+    card(s, L + 202, fy + 340, "Another Game", "EA App · Ver.2.3", C["ink3"], state="hover")
+    section(s, L, fy + 712, 1040, "已安裝 · 尚未支援", 24)
     s.add(f'<clipPath id="clipL"><rect x="{fx}" y="{fy}" width="{W}" height="{H}"/></clipPath>')
     s.add('<g clip-path="url(#clipL)">')
     for i in range(5):
         st = "noart" if i == 3 else "unsupported"
-        card(s, L + i * 202, fy + 732, f"Game Title {i + 1:02d}", "尚未支援", C["ink3"], state=st)
+        store = "EA App" if i == 2 else "Steam"
+        card(s, L + i * 202, fy + 732, f"Game Title {i + 1:02d}", f"{store} · 尚未支援", C["ink3"], state=st)
     s.add("</g>")
     # 標線
     dim_v(s, fy, fy + 54, fx - 24, "54")
@@ -273,9 +274,9 @@ def screen_library():
     notes(s, fx + W + 60, fy + 10, [
         ("導覽列", ["高 54，底色 #202020。左：Logo（回遊戲庫）、", "「遊戲庫」、麵包屑。右：運作中提示、", "重新掃描（黃）、⚙。"]),
         ("Hero + 搜尋", ["點點底紋（18px 間距）。標題 30pt 粗、", "副標 11pt。搜尋框 360×40，即時過濾", "兩個區塊，區段數字同步更新。"]),
-        ("已支援卡片", ["彩色封面。副標顯示狀態：", "已支援（灰）／● 執行中（綠）／", "● 修改器運作中（橘）。點擊進入修改器頁。"]),
+        ("已支援卡片", ["彩色封面。副標顯示平台與狀態：", "Steam · 版本（灰）／● 執行中 · 平台（綠）／", "● 修改器運作中 · 平台（橘）。點擊進入修改器頁。"]),
         ("卡片 hover", ["邊框變橘 #F04E23、游標變手指。"]),
-        ("尚未支援卡片", ["灰階封面、副標「尚未支援」、不可點。", "無封面圖時灰底＋名稱置中（Title 04）。", "圖片逐張載入，先出卡片再補圖。"]),
+        ("尚未支援卡片", ["Steam 與 EA App 的已安裝遊戲。灰階封面、", "副標「平台 · 尚未支援」、不可點。", "無封面圖時灰底＋名稱置中（Title 04）。", "EA App 沒有直式封面，用橫幅裁切。", "圖片逐張載入，先出卡片再補圖。"]),
         ("齒輪選單", ["點 ⚙ 展開下拉選單 → 設定（見 03）。"]),
     ])
     s.save("01-library.svg")
@@ -334,8 +335,8 @@ def screen_trainer():
     notes(s, fx + W + 60, fy + 10, [
         ("麵包屑 + 運作中提示", ["修改器生效時，導覽列右側顯示橘色", "「● 修改器運作中：遊戲名」。"]),
         ("返回", ["「← 遊戲庫」，hover 變橘。"]),
-        ("橫幅", ["Steam hero 圖 + Logo 疊在左下。", "沒有圖時：深色底 + Georgia 斜體遊戲名。"]),
-        ("標題與狀態", ["遊戲名 Georgia 30pt；中繼資訊 9pt；", "狀態：● 執行中（綠）／● 未偵測（灰）／", "● 版本不符、無法存取（琥珀）。"]),
+        ("橫幅", ["Steam hero 圖或 EA App 橫幅 + Logo 疊在左下。", "沒有圖時：深色底 + Georgia 斜體遊戲名。"]),
+        ("標題與狀態", ["遊戲名 Georgia 30pt；中繼資訊 9pt", "（版本 · Steam AppID 或「EA App」· 介紹）；", "狀態：● 執行中（綠）／● 未偵測（灰）／", "● 版本不符、無法存取（琥珀）。"]),
         ("動作按鈕", ["遊戲資料夾（黃，次要）、啟動遊戲", "（橘，主要；遊戲已執行時無作用）。"]),
         ("修改器總開關", ["每次啟動預設關閉。說明文字隨狀態：", "關閉（灰）／開啟＋執行中（綠）／", "開啟＋等待遊戲（琥珀）。"]),
         ("開關型功能", ["快捷鍵標籤 + 開關。開啟任一功能會", "自動打開總開關。總開關關閉時，", "已開啟的功能顯示淡橘 #F4A58F。"]),
@@ -345,15 +346,17 @@ def screen_trainer():
     s.save("02-trainer.svg")
 
 
-def screen_settings():
-    s = Svg(PAD * 2 + 720 + 60 + 420 + NOTE_W - 40, PAD + 640 + 60)
-    fx, fy = PAD, PAD
-    frame_title(s, fx, fy, "03 · 設定視窗", "720 × 640（modal，可縱向拉長）")
-    W = 720
-    s.rect(fx, fy, W, 640, C["bg"])
+def _settings_frame(s, fx, fy, rows):
+    """畫一個設定視窗，回傳 (高度, 座標)。清單高度 = 內容高度（上限 300，超過才捲動）。"""
+    W, x = 720, fx + 24
+    list_y = fy + 284
+    list_h = len(rows) * 86 - 10 if rows else 30
+    ea_y = list_y + list_h + 18
+    foot_y = ea_y + 172
+    H = foot_y + 68 - fy
+    s.rect(fx, fy, W, H, C["bg"])
     s.rect(fx, fy, W, 56, C["nav"])
     s.text(fx + 24, fy + 36, "設定", 19, C["nav_fg"], 700)
-    x = fx + 24
     s.text(x, fy + 92, "Steam 遊戲庫", 16, C["ink"], 700)
     s.text(x, fy + 116, "可以填 Steam 安裝目錄，或任何含有 steamapps 的遊戲庫資料夾。封面圖片只存在 Steam", 11, C["ink2"])
     s.text(x, fy + 134, "安裝目錄裡，只加入遊戲庫時會列出遊戲但沒有圖片。", 11, C["ink2"])
@@ -363,28 +366,54 @@ def screen_settings():
     toggle(s, x + 672 - 16 - 48, fy + 175, True)
     s.text(x, fy + 262, "自訂路徑", 13, C["ink"], 700)
     button(s, x + 672 - 104, fy + 244, "+  新增路徑", "secondary", w=104, h=28, size=12)
-    rows = [("D:\\SteamLibrary", "✓  遊戲庫，12 款遊戲", C["green"]),
-            ("X:\\Games\\Steam", "✗  資料夾不存在", C["orange"]),
-            ("", "✗  請輸入或選擇資料夾", C["orange"])]
+    if not rows:
+        s.text(x, list_y + 20, "尚未加入自訂路徑。按「+ 新增路徑」加入。", 11, C["ink3"])
     for i, (p, msg, col) in enumerate(rows):
-        ry = fy + 284 + i * 86
+        ry = list_y + i * 86
         s.rect(x, ry, 672, 76, C["card"], C["line"])
-        focus = i == 2
+        focus = i == len(rows) - 1 and not p
         s.rect(x + 12, ry + 12, 512, 30, C["card_alt"], C["orange"] if focus else C["line"])
         s.text(x + 22, ry + 32, p, 13, C["ink"])
         s.text(x + 12, ry + 62, msg, 11, col)
         button(s, x + 536, ry + 14, "瀏覽…", "subtle", w=60, h=26, size=11)
         button(s, x + 606, ry + 14, "−", "subtle", w=54, h=26, size=14)
-    s.line(fx, fy + 568, fx + W, fy + 568, C["line"])
-    button(s, fx + W - 24 - 148, fy + 584, "儲存並重新掃描", "primary", w=148, h=36)
-    button(s, fx + W - 24 - 148 - 10 - 62, fy + 584, "取消", "neutral", w=62, h=36)
+    s.text(x, ea_y + 30, "EA App", 16, C["ink"], 700)
+    s.text(x, ea_y + 54, "讀取 EA App 的已安裝清單與封面快取（只讀）。封面只有在 EA App 裡開過遊戲頁面才會有。", 11, C["ink2"])
+    s.rect(x, ea_y + 72, 672, 72, C["card"], C["line"])
+    s.text(x + 16, ea_y + 100, "自動偵測 EA App 遊戲", 13, C["ink"], 700)
+    s.text(x + 16, ea_y + 122, "C:\\ProgramData\\EA Desktop\\InstallData  ·  3 款遊戲", 11, C["ink3"])
+    toggle(s, x + 672 - 16 - 48, ea_y + 95, True)
+    s.line(fx, foot_y, fx + W, foot_y, C["line"])
+    button(s, fx + W - 24 - 148, foot_y + 16, "儲存並重新掃描", "primary", w=148, h=36)
+    button(s, fx + W - 24 - 148 - 10 - 62, foot_y + 16, "取消", "neutral", w=62, h=36)
+    return H, dict(x=x, list_y=list_y, list_h=list_h, ea_y=ea_y, foot_y=foot_y)
+
+
+def screen_settings():
+    rows = [("D:\\SteamLibrary", "✓  遊戲庫，12 款遊戲", C["green"]),
+            ("X:\\Games\\Steam", "✗  資料夾不存在", C["orange"]),
+            ("", "✗  請輸入或選擇資料夾", C["orange"])]
+    fx, fy, W = PAD, PAD, 720
+    H1 = 284 + len(rows) * 86 - 10 + 18 + 172 + 68
+    H0 = 284 + 30 + 18 + 172 + 68
+    s = Svg(PAD * 2 + W + 60 + 420 + NOTE_W - 40, PAD + H1 + 100 + H0 + 60)
+    frame_title(s, fx, fy, "03 · 設定視窗", f"720 × {H1}（3 列自訂路徑；高度隨內容）")
+    H, p = _settings_frame(s, fx, fy, rows)
+    x = p["x"]
     dim_v(s, fy, fy + 56, fx - 24, "56")
     dim_h(s, fx, x, fy + 66, "24")
-    dim_v(s, fy + 284, fy + 360, fx + W + 20, "76")
-    dim_h(s, x + 12, x + 524, fy + 284 + 86 * 2 + 50, "輸入框（彈性寬）")
-    for n, (cx, cy) in enumerate([(x + 2, fy + 166), (x + 560, fy + 258), (x + 2, fy + 296),
-                                  (x + 2, fy + 382), (fx + W - 190, fy + 578)], 1):
+    dim_v(s, p["list_y"], p["list_y"] + 76, fx + W + 20, "76")
+    dim_h(s, x + 12, x + 524, p["list_y"] + 86 * 2 + 50, "輸入框（彈性寬）")
+    for n, (cx, cy) in enumerate([(x + 2, fy + 166), (x + 560, fy + 258), (x + 2, p["list_y"] + 12),
+                                  (x + 2, p["list_y"] + 98), (x + 2, p["ea_y"] + 86),
+                                  (fx + W - 190, p["foot_y"] + 10)], 1):
         callout(s, cx, cy, n)
+    # 空狀態
+    fy2 = fy + H + 100
+    frame_title(s, fx, fy2, "03c · 設定視窗（沒有自訂路徑）", f"720 × {H0}（清單只佔一行）")
+    H2, p2 = _settings_frame(s, fx, fy2, [])
+    dim_v(s, p2["list_y"], p2["list_y"] + p2["list_h"], fx + W + 20, "30")
+    callout(s, x - 20, p2["list_y"] + 14, 7)
     # 下拉選單
     dx = fx + W + 60
     frame_title(s, dx, fy, "03b · 齒輪選單", "下拉，place 在主視窗")
@@ -399,13 +428,15 @@ def screen_settings():
     s.text(dx + 16, fy + 140, "· 點 ⚙ 展開；再點或點其他地方收起", 12, C["ink2"])
     s.text(dx + 16, fy + 162, "· 項目 hover：底色 #F6F5F2", 12, C["ink2"])
     s.text(dx + 16, fy + 184, "· 齒輪 hover：#3A3A3A", 12, C["ink2"])
-    callout(s, dx + 420 - 14 - 176, fy + 66, 6)
+    callout(s, dx + 420 - 14 - 176, fy + 66, 8)
     notes(s, dx, fy + 260, [
-        ("自動偵測", ["讀登錄檔 SteamPath + libraryfolders.vdf。", "關閉時說明文字變淡。"]),
+        ("自動偵測 Steam", ["讀登錄檔 SteamPath + libraryfolders.vdf。", "關閉時說明文字變淡。"]),
         ("新增路徑", ["新增一列並自動聚焦輸入框。"]),
         ("路徑列（有效）", ["輸入停頓 300ms 後驗證；✓ 綠色。", "貼 …\\steamapps(\\common) 會自動校正。"]),
         ("路徑列（無效）", ["✗ 橘色說明原因。無效路徑仍可儲存", "（例如外接硬碟暫時沒插）。"]),
+        ("EA App", ["讀 InstallData 與登錄檔（只讀）。找不到時", "顯示「這台電腦上找不到 EA App」。", "關閉時說明文字變淡。"]),
         ("頁尾", ["取消（白）／儲存並重新掃描（橘）。", "掃描中儲存會排隊，完成後再掃一次。"]),
+        ("空狀態", ["沒有自訂路徑時清單只佔一行說明，", "視窗高度跟著縮小，不留空白格子。", "清單超過 300 才出現捲軸。"]),
         ("齒輪選單", ["目前只有「設定」一項。"]),
     ])
     s.save("03-settings.svg")
@@ -480,12 +511,12 @@ def sheet_components():
     yy += 140
     row_title(yy, "遊戲卡片 Game card（180×270 + 名稱列）")
     gx = x0 + 30
-    for name, sub, col, st, c in [("Sample Game", "已支援 · Ver.1.0", C["ink3"], "default", "已支援"),
-                                  ("Sample Game", "已支援 · Ver.1.0", C["ink3"], "hover", "hover"),
-                                  ("Sample Game", "●  執行中 · Ver.1.0", C["green"], "default", "遊戲執行中"),
-                                  ("Sample Game", "●  修改器運作中 · Ver.1.0", C["orange"], "default", "修改器運作中"),
-                                  ("Game Title", "尚未支援", C["ink3"], "unsupported", "尚未支援（灰階）"),
-                                  ("Game Title", "尚未支援", C["ink3"], "noart", "沒有封面圖")]:
+    for name, sub, col, st, c in [("Sample Game", "Steam · Ver.1.0", C["ink3"], "default", "已支援"),
+                                  ("Sample Game", "EA App · Ver.1.0", C["ink3"], "hover", "hover"),
+                                  ("Sample Game", "●  執行中 · Steam", C["green"], "default", "遊戲執行中"),
+                                  ("Sample Game", "●  修改器運作中 · Steam", C["orange"], "default", "修改器運作中"),
+                                  ("Game Title", "Steam · 尚未支援", C["ink3"], "unsupported", "尚未支援（灰階）"),
+                                  ("Game Title", "EA App · 尚未支援", C["ink3"], "noart", "沒有封面圖")]:
         card(s, gx, yy + 26, name, sub, col, st, art="封面")
         cap(gx, yy + 374, c)
         gx += 210
