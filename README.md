@@ -12,6 +12,7 @@
 | 遊戲 | 版本 | 功能 |
 |---|---|---|
 | [FrontLine](https://store.steampowered.com/app/4846480/) | Ver.1.49 | 無限子彈、無限生命、移動速度倍率（1–50） |
+| Medal of Honor: Pacific Assault（EA App 版，單人戰役） | 1.2.1.280 | 無限血量、無須裝彈、無限備彈、隊友無限血量 |
 
 ## 使用方式
 
@@ -21,12 +22,14 @@
 
 預設快捷鍵（遊戲中也有效，可在介面上自訂）：
 
-| 功能 | 按鍵 |
-|---|---|
-| 修改器總開關 | F6 |
-| 無限子彈 | F7 |
-| 無限生命 | F8 |
-| 移動速度 −1 / +1（按住連續調整） | PgDn / PgUp |
+| 功能 | FrontLine | Pacific Assault |
+|---|---|---|
+| 修改器總開關 | F6 | F6 |
+| 無限子彈 / 無限血量 | F7 | F7 |
+| 無限生命 / 無須裝彈 | F8 | F8 |
+| 無限備彈 | — | F9 |
+| 隊友無限血量 | — | Ins |
+| 移動速度 −1 / +1（按住連續調整） | PgDn / PgUp | — |
 
 點選介面上的按鍵標籤後按下新按鍵即可變更；Esc 取消、Backspace 清除。
 
@@ -46,7 +49,7 @@
 ## 運作原理
 
 - 以 Windows API（`ReadProcessMemory` / `WriteProcessMemory`）讀寫遊戲程序記憶體
-- 位址以「模組基址 + 偏移」表示，支援 ASLR
+- 位址以「模組基址 + 偏移」表示，支援 ASLR；位在 heap 的物件（例如玩家）經由全域指標取得
 - EA App 遊戲以 offerId 對應：安裝清單在 `InstallData\<遊戲>\base-<offerId>`，封面快取檔名是 `sha256(offerId)` 的 alias
 - 移動速度會修改遊戲程式碼中的常數；修改前會比對原始指令，關閉修改器或關閉啟動器時自動還原
 - 介面使用 tkinter；圖片以 Windows 內建的 GDI+ 轉換，無第三方套件
@@ -85,6 +88,7 @@ app/
   games/
     base.py             GameDef / Feature / Setting 定義
     frontline.py        FrontLine 修改器
+    mohpa.py            Medal of Honor: Pacific Assault 修改器
 tools/
   build_runtime.py      建立內建 Python 執行環境
   make_release.py       打包發佈 zip
